@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — 178 pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+<script src="../data.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand-row">
+    <div class="brand">TOKEN LAUNCH RADAR</div>
+    <div class="brand-sub">178 pre-token protocols · ranked by implied launch value</div>
+  </div>
+  <div class="badges">
+    <span class="badge badge-neutral" id="badge-cv">—</span>
+    <span class="badge" id="badge-integrity">—</span>
+    <span class="badge">METHOD: LOG-LOG RIDGE × P(TOKEN)</span>
+    <span class="badge">SNAPSHOT: 2026-11-14 · SEALED</span>
+  </div>
+</header>
+
+<section id="top10" aria-label="Top 10 by implied value"></section>
+
+<section id="filters" aria-label="Filters">
+  <input id="q" type="search" placeholder="Search protocol…" aria-label="Search protocol">
+  <select id="f-category" aria-label="Category"></select>
+  <select id="f-chain" aria-label="Chain"></select>
+  <div class="verdict-group" id="f-verdict" role="group" aria-label="Verdict">
+    <button data-verdict="" class="on">ALL</button>
+    <button data-verdict="FARM">FARM</button>
+    <button data-verdict="WATCH">WATCH</button>
+    <button data-verdict="SKIP">SKIP</button>
+  </div>
+  <select id="f-sort" aria-label="Sort">
+    <option value="implied">Sort: Implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="odds">Sort: Launch odds</option>
+    <option value="ev">Sort: EV / hour</option>
+  </select>
+  <button id="csv" type="button">CSV</button>
+  <span id="count" class="count"></span>
+</section>
+
+<main>
+  <table id="board">
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Protocol</th>
+        <th class="num">TVL</th>
+        <th class="num">Implied value</th>
+        <th class="num">Odds</th>
+        <th class="num">EV / TVL</th>
+        <th class="num">EV / HR</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p id="empty" class="empty" hidden>No protocol matches these filters.</p>
+</main>
+
+<aside id="detail" hidden aria-label="Protocol detail"></aside>
+
+<footer>
+  <p id="method">Method: a global log-log ridge on the 101 live-token protocols — ln(mcap) on ln(TVL),
+  ln(chains) and 7-day momentum; no category term (category residuals were tested in 2-fold
+  CV and dropped because they degraded out-of-sample rank correlation). Implied value is
+  exp(prediction) times launch odds. Farm plans assume a retail farmer with $1,500 of
+  capital, a 5% airdrop pool, an 8× activity multiplier, and gas priced by chain. Every
+  figure derives from the sealed DefiLlama snapshot of 2026-11-14; nothing comes from a
+  live API.</p>
+  <p id="validation-note">Validation is a 2-fold held-out test on the 101 live-token protocols; the
+  header badge shows Spearman ρ, the within-2× rate and MdAPE. Row intervals are the CV
+  P25–P75 log-residual bands — the honest price of a wide multiple range. The board covers
+  all 40 watchlist protocols, plus 138 more below the $50M floor.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
