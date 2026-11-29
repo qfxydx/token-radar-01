@@ -260,8 +260,13 @@ if (!existsSync(shotsDir)) {
 
 const vendorKit = join(kitDir, 'starter', 'vendor', 'makefun-board.ts');
 const vendorRepo = join(repoRoot, 'vendor', 'makefun-board.ts');
-if (!existsSync(vendorKit) || !existsSync(vendorRepo)) {
+if (!existsSync(vendorRepo)) {
   check('6. vendor/makefun-board.ts', false, 'a copy is missing');
+} else if (!existsSync(vendorKit)) {
+  // No kit copy to compare against in this environment (e.g. GitHub CI runs
+  // with --kit . and the repo carries no kit). The comparison is impossible,
+  // not failed; run with --kit <kit dir> to verify byte-identity.
+  check('6. vendor/makefun-board.ts', null, 'no kit copy here to compare against — run with --kit <kit dir> to verify unmodified');
 } else {
   const a = sha256(readFileSync(vendorKit));
   const b = sha256(readFileSync(vendorRepo));
