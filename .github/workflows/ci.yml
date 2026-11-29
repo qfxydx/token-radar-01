@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate the board
+        run: |
+          mkdir -p out
+          MAKEFUN_OUTPUT_DIR=out node main.ts --input input/snapshot.json
+
+      - name: 9-point self-test
+        run: node lib/validate.ts --out out --kit .
+
+      - name: Confirm deterministic output
+        run: |
+          mkdir -p out2
+          MAKEFUN_OUTPUT_DIR=out2 node main.ts --input input/snapshot.json
+          cmp out/board.json out2/board.json
+          cmp out/data.js out2/data.js
+          cmp out/dossier.json out2/dossier.json
