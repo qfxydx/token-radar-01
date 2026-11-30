@@ -25,6 +25,10 @@ read `data.js`, which `main.ts` writes beside the page.
 
 Node 22.18 or later, nothing to install (standard library only).
 
+The sealed snapshot is not shipped in this repository: at grade time it is
+mounted at `/input/snapshot.json` (which is also `main.ts`'s default), and for
+a local run you point `--input` at the competition kit's copy.
+
 ```sh
 # 1. Generate the board from the sealed snapshot
 mkdir -p out
@@ -97,11 +101,8 @@ when net EV is at least $0 and odds at least 0.15; **SKIP** (35) otherwise.
 
 ```
 ├── LICENSE                  # MIT
-├── RULES.txt                # competition rules (from the kit), for reference
 ├── package.json             # "type": "module", zero runtime deps
 ├── main.ts                  # Node 22 entrypoint (--input, MAKEFUN_OUTPUT_DIR)
-├── input/
-│   └── snapshot.json        # sealed DefiLlama snapshot, 2026-11-14 (from the kit)
 ├── lib/
 │   ├── filter.ts            # house-rule watchlist filter + integrity counts
 │   ├── model.ts             # log-log ridge, token odds, 2-fold CV, board build
